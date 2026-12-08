@@ -125,8 +125,8 @@ export class RustUp {
     /**
      * Call the `rustup` and return the stdout.
      *
-     * @param {string[]} args Optional arguments for tool. Escaping is handled by the lib.
-     * @param {ExecOptions[]} options Optional exec options. See `ExecOptions`.
+     * @param {string[]} args - Optional arguments for tool. Escaping is handled by the lib.
+     * @param {ExecOptions[]} options - Optional exec options. See `ExecOptions`.
      * @returns {Promise<string>} `stdout` of the execution of call.
      */
     public async callStdout(args: string[], options?: ExecOptions): Promise<string> {
@@ -190,7 +190,7 @@ export class RustUp {
      *
      * Note that it includes the check if currently installed rustup support profiles at all
      *
-     * @param {Profile} name The profile
+     * @param {Profile} name - The profile
      * @returns {Promise<number>} Exitcode of the `rustup set profile ${name}` call.
      */
     public async setProfile(name: Profile): Promise<number> {

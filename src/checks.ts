@@ -24,9 +24,9 @@ export class Check {
     /**
      * Starts a new Check and returns check ID.
      *
-     * @param {GitHub} client A configured GitHub Client.
-     * @param {string} checkName Name of the check.
-     * @param {string} status Status of the check, optional.
+     * @param {GitHub} client - A configured GitHub Client.
+     * @param {string} checkName - Name of the check.
+     * @param {string} status - Status of the check, optional.
      * @returns {Check} Object representing the check on GitHub.
      */
     public static async startCheck(

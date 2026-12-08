@@ -9,7 +9,7 @@ vi.setConfig({ testTimeout: 1000 });
  * Bundles a bare import of `entry` with all dependencies external and treated as pure. The output is this package's
  * top-level code.
  *
- * @param {string} entry Absolute path of the module to bundle.
+ * @param {string} entry - Absolute path of the module to bundle.
  * @returns {Promise<Record<string, null | string>>} Code left after tree-shaking, per module, keyed by path relative to
  *   this file. Only modules with code left are listed.
  */
