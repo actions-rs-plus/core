@@ -1,4 +1,9 @@
 <!-- header goes here -->
+## [0.11.4](https://github.com/actions-rs-plus/core/compare/v0.11.3..v0.11.4) - 2026-12-08
+
+### 🐛 Bug Fixes
+
+- Address new lints by [Kristof Mattei](https://github.com/kristof-mattei) ([`86bbd4f`](https://github.com/actions-rs-plus/core/commit/86bbd4fac6f43f3f85519ebffb1917c033ec694d))
 ## [0.11.3](https://github.com/actions-rs-plus/core/compare/v0.11.2..v0.11.3) - 2026-12-05
 
 ### 🐛 Bug Fixes
