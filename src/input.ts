@@ -8,8 +8,8 @@ import { getInput as coreGetInput } from "@actions/core";
  * Here we are trying to get proper name `INPUT_NO_DEFAULT_FEATURES` first, and if it does not exist, trying the
  * `INPUT_NO-DEFAULT-FEATURES`.
  *
- * @param {string} name Input name, e.g. `ALL-FEATURES`.
- * @param {string} options Status of the check, optional.
+ * @param {string} name - Input name, e.g. `ALL-FEATURES`.
+ * @param {string} options - Status of the check, optional.
  * @returns {string} Value from the input set, or `""` (empty string) if unset.
  */
 export function getInput(name: string, options?: InputOptions): string {

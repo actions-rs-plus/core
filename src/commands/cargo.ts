@@ -30,8 +30,8 @@ export class Cargo extends BaseProgram {
     /**
      * Find the cargo sub-command or install it
      *
-     * @param {string} program The program to install (e.g. `cross`)
-     * @param {string} version The version to install (e.g. `1.2.3`). Defaults to `latest` when omitted.
+     * @param {string} program - The program to install (e.g. `cross`)
+     * @param {string} version - The version to install (e.g. `1.2.3`). Defaults to `latest` when omitted.
      * @returns {Promise<string>} `program`, verbatim.
      */
     public async findOrInstall(program: string, version?: string): Promise<string> {
@@ -83,10 +83,10 @@ export class Cargo extends BaseProgram {
      * Path to the installed program. As the $PATH should be already tuned properly at this point, returned value at the
      * moment is simply equal to the `program` argument.
      *
-     * @param {string} program The program to install (e.g. `cross`)
-     * @param {string} version The version to install (e.g. `1.2.3`). Defaults to `latest` when omitted.
-     * @param {string} primaryKey An explicit key for restoring the cache. Lookup is done with prefix matching.
-     * @param {string[]} restoreKeys An optional ordered list of keys to use for restoring the cache if no cache hit
+     * @param {string} program - The program to install (e.g. `cross`)
+     * @param {string} version - The version to install (e.g. `1.2.3`). Defaults to `latest` when omitted.
+     * @param {string} primaryKey - An explicit key for restoring the cache. Lookup is done with prefix matching.
+     * @param {string[]} restoreKeys - An optional ordered list of keys to use for restoring the cache if no cache hit
      *   occurred for primaryKey
      * @returns {Promise<string>} `program`, verbatim.
      */
