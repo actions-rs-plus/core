@@ -205,6 +205,40 @@ jobs:
           # which will fail All Done
           exit 1
 
+  npm-test-minimum-node:
+    name: Test the code on the minimum Node.js version
+    runs-on: ubuntu-26.04
+    if: ${{ !startsWith(github.head_ref, 'release/') }}
+    needs:
+      - warm-up-cache
+    steps:
+      - *checkout
+
+      - *install_pnpm
+
+      - *install_node
+
+      - *download_deps_from_cache
+
+      - name: Find the minimum Node.js version in `engines.node`
+        id: minimum_node
+        shell: bash
+        run: |
+          version=$(node --eval 'console.log(require("semver").minVersion(require("./package.json").engines.node).version)')
+
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+
+      # the dependencies are installed with the CI version, only the tests run on the minimum version
+      - name: Set up the minimum Node.js version
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: ${{ steps.minimum_node.outputs.version }}
+
+      - name: Run tests
+        shell: bash
+        run: |
+          node_modules/.bin/vitest run
+
   npm-dependencies:
     name: Validate dependencies
     runs-on: ubuntu-26.04
@@ -239,6 +273,7 @@ jobs:
       - npm-dependencies
       - npm-lint
       - npm-test
+      - npm-test-minimum-node
     if: |
       always()
     steps:
