@@ -64,7 +64,7 @@ jobs:
           registry="--${name%%/*}:registry=https://registry.npmjs.org/"
           latest=$(npm view "${name}" dist-tags.latest "${registry}")
 
-          npm diff --diff-name-only --diff="${name}@${latest}" --diff="${TARBALL}" "${registry}" > "${RUNNER_TEMP}/files.txt"
+          npm diff --diff-name-only --diff="${name}@${latest}" --diff="${TARBALL}" "${registry}" | sort > "${RUNNER_TEMP}/files.txt"
 
           # source maps are single-line JSON, they are listed but left out of the patch
           npm diff --diff="${name}@${latest}" --diff="${TARBALL}" "${registry}" \
@@ -81,18 +81,25 @@ jobs:
               echo
               sed "s/.*/- \`&\`/" "${RUNNER_TEMP}/files.txt"
 
-              if [ -s "${RUNNER_TEMP}/patch.diff" ]; then
-                # the fence has to be longer than any backtick run in the patch, README.md contains Markdown
-                fence='```'
-                while grep --quiet --fixed-strings -- "${fence}" "${RUNNER_TEMP}/patch.diff"; do
-                  fence="${fence}\`"
-                done
+              while IFS= read -r file; do
+                header="diff --git a/${file} b/${file}" awk '/^diff --git / { found = ($0 == ENVIRON["header"]) } found' \
+                  "${RUNNER_TEMP}/patch.diff" > "${RUNNER_TEMP}/file.diff"
 
-                echo
-                echo "${fence}diff"
-                cat "${RUNNER_TEMP}/patch.diff"
-                echo "${fence}"
-              fi
+                if [ -s "${RUNNER_TEMP}/file.diff" ]; then
+                  # the fence has to be longer than any backtick run in the diff, README.md contains Markdown
+                  fence='```'
+                  while grep --quiet --fixed-strings -- "${fence}" "${RUNNER_TEMP}/file.diff"; do
+                    fence="${fence}\`"
+                  done
+
+                  echo
+                  echo "### \`${file}\`"
+                  echo
+                  echo "${fence}diff"
+                  cat "${RUNNER_TEMP}/file.diff"
+                  echo "${fence}"
+                fi
+              done < "${RUNNER_TEMP}/files.txt"
             fi
           } > "${RUNNER_TEMP}/report.md"
 
