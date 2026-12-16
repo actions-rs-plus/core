@@ -124,7 +124,7 @@ jobs:
             } > "${RUNNER_TEMP}/report.md"
           fi
 
-          gh api --method PUT --silent "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/artifacts/package-diff" \
+          gh api --method PUT --silent "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/artifacts/Release%20package%20diff" \
             --raw-field "type=generic" \
             --field "body=@${RUNNER_TEMP}/report.md" \
             --raw-field "commit_oid=${HEAD_SHA}"
