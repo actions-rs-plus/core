@@ -1,6 +1,6 @@
 import path from "node:path";
 
-import { ReserveCacheError, restoreCache, saveCache, ValidationError } from "@actions/cache";
+import { restoreCache, saveCache, ValidationError } from "@actions/cache";
 import { endGroup, info, error as logError, startGroup, warning } from "@actions/core";
 import { which } from "@actions/io";
 
@@ -130,9 +130,7 @@ export class Cargo extends BaseProgram {
                     throw error;
                 }
 
-                if (error.name === ReserveCacheError.name) {
-                    warning(error.message);
-                }
+                warning(error.message);
             } else if (typeof error === "string") {
                 warning(error);
             } else {
