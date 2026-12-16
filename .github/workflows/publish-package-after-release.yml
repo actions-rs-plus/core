@@ -76,7 +76,7 @@ jobs:
         uses: actions/setup-node@v7.2.0
         with:
           node-version-file: package.json
-          # This job publishes the package, so it does not restore a cache that another workflow wrote
+          # The cache is disabled to prevent cache poisoning
           package-manager-cache: false
           registry-url: https://npm.pkg.github.com
 
@@ -107,7 +107,7 @@ jobs:
         uses: actions/setup-node@v7.2.0
         with:
           node-version-file: package.json
-          # This job publishes the package, so it does not restore a cache that another workflow wrote
+          # The cache is disabled to prevent cache poisoning
           package-manager-cache: false
           registry-url: https://registry.npmjs.org
 
