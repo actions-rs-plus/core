@@ -17,7 +17,7 @@ runs:
       uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version-file: package.json
-        # The published package comes from this build, so it does not restore a cache that another workflow wrote
+        # The cache is disabled to prevent cache poisoning
         package-manager-cache: false
 
     - name: Download dependencies
