@@ -24,6 +24,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
+          persist-credentials: false
           show-progress: false
 
       - &determine_version
@@ -62,7 +63,7 @@ jobs:
       - build
     permissions:
       contents: read
-      packages: write
+      packages: write # npm publish pushes the package to GitHub Packages
       id-token: write # to enable use of OIDC for npm provenance
     steps:
       - &download_artifact
@@ -75,6 +76,8 @@ jobs:
         uses: actions/setup-node@v7.2.0
         with:
           node-version-file: package.json
+          # This job publishes the package, so it does not restore a cache that another workflow wrote
+          package-manager-cache: false
           registry-url: https://npm.pkg.github.com
 
       - name: Publish
@@ -104,6 +107,8 @@ jobs:
         uses: actions/setup-node@v7.2.0
         with:
           node-version-file: package.json
+          # This job publishes the package, so it does not restore a cache that another workflow wrote
+          package-manager-cache: false
           registry-url: https://registry.npmjs.org
 
       - name: Publish
