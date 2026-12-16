@@ -31,6 +31,7 @@ describe("cargo", () => {
 
         // oxlint-disable-next-line unicorn/no-useless-undefined -- `mockResolvedValue` requires an argument
         vi.spyOn(cache, "restoreCache").mockResolvedValue(undefined);
+        vi.spyOn(cache, "saveCache").mockResolvedValue(0);
     });
 
     afterEach(() => {
