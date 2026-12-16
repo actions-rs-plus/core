@@ -371,4 +371,25 @@ describe("cargo", () => {
         ]);
         expect(spy3.mock.calls).toEqual([[["/home/user/.cargo/bin/cog"], "cog-5.9-cog"]]);
     });
+
+    it("Cargo findOrInstall with primary key, cache save fails with a plain Error", async () => {
+        expect.assertions(5);
+
+        const spy = vi.spyOn(io, "which").mockResolvedValueOnce("/home/user/.cargo/bin/cargo");
+        const spy2 = vi.spyOn(exec, "exec").mockResolvedValueOnce(0);
+        const spy3 = vi.spyOn(cache, "saveCache").mockRejectedValue(new Error("failed to save cache"));
+        // oxlint-disable-next-line no-empty-function -- mock
+        const spy4 = vi.spyOn(core, "warning").mockImplementation(() => {});
+
+        const cargo = await Cargo.get();
+
+        await expect(cargo.installCached("cog", "5.9", "cog")).resolves.toBe("cog");
+
+        expect(spy.mock.calls).toEqual([["cargo", true]]);
+        expect(spy2.mock.calls).toEqual([
+            ["/home/user/.cargo/bin/cargo", ["install", "--version", "5.9", "cog"], undefined],
+        ]);
+        expect(spy3.mock.calls).toEqual([[["/home/user/.cargo/bin/cog"], "cog-5.9-cog"]]);
+        expect(spy4.mock.calls).toEqual([["failed to save cache"]]);
+    });
 });
