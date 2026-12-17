@@ -239,6 +239,53 @@ jobs:
         run: |
           node_modules/.bin/vitest run
 
+  npm-test-lowest-dependencies:
+    name: Test the code with the lowest versions of the dependencies
+    runs-on: ubuntu-26.04
+    if: ${{ !startsWith(github.head_ref, 'release/') }}
+    needs:
+      - warm-up-cache
+    steps:
+      - *checkout
+
+      - *install_pnpm
+
+      - *install_node
+
+      - *download_deps_from_cache
+
+      - name: Set each range in `dependencies` to its minimum version
+        shell: bash
+        run: |
+          node --eval '
+            const fs = require("node:fs");
+            const semver = require("semver");
+            const manifest = JSON.parse(fs.readFileSync("package.json", "utf8"));
+
+            for (const [name, range] of Object.entries(manifest.dependencies)) {
+                const version = semver.minVersion(range).version;
+                console.log("%s: %s -> %s", name, range, version);
+                manifest.dependencies[name] = version;
+            }
+
+            fs.writeFileSync("package.json", JSON.stringify(manifest, null, 4));
+          '
+
+      - name: Install the minimum versions
+        shell: bash
+        run: |
+          pnpm install --no-frozen-lockfile
+
+      - name: Run the type checker
+        shell: bash
+        run: |
+          pnpm exec tsc
+
+      - name: Run tests
+        shell: bash
+        run: |
+          pnpm exec vitest run
+
   npm-dependencies:
     name: Validate dependencies
     runs-on: ubuntu-26.04
@@ -273,6 +320,7 @@ jobs:
       - npm-dependencies
       - npm-lint
       - npm-test
+      - npm-test-lowest-dependencies
       - npm-test-minimum-node
     if: |
       always()
