@@ -1,4 +1,10 @@
 <!-- header goes here -->
+## [0.11.5](https://github.com/actions-rs-plus/core/compare/v0.11.4..v0.11.5) - 2026-12-17
+
+### 🐛 Bug Fixes
+
+- Warn in `installCached` when `saveCache` rejects with a plain `Error` by [Kristof Mattei](https://github.com/kristof-mattei) ([`967c81c`](https://github.com/actions-rs-plus/core/commit/967c81c944e7fe4d5564fa757fd40b00d0e3ad48))
+- Set `engines.node` to `>=24.0.0` and move the CI Node.js version to `devEngines.runtime` by [Kristof Mattei](https://github.com/kristof-mattei) ([`769250a`](https://github.com/actions-rs-plus/core/commit/769250aae19b286f310cc59dd1c14960c6b28496))
 ## [0.11.4](https://github.com/actions-rs-plus/core/compare/v0.11.3..v0.11.4) - 2026-12-08
 
 ### 🐛 Bug Fixes
