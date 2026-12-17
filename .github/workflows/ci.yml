@@ -257,19 +257,19 @@ jobs:
       - name: Set each range in `dependencies` to its minimum version
         shell: bash
         run: |
-          node --eval '
-            const fs = require("node:fs");
-            const semver = require("semver");
-            const manifest = JSON.parse(fs.readFileSync("package.json", "utf8"));
+          node <<'EOF'
+          const fs = require("node:fs");
+          const semver = require("semver");
+          const manifest = JSON.parse(fs.readFileSync("package.json", "utf8"));
 
-            for (const [name, range] of Object.entries(manifest.dependencies)) {
-                const version = semver.minVersion(range).version;
-                console.log("%s: %s -> %s", name, range, version);
-                manifest.dependencies[name] = version;
-            }
+          for (const [name, range] of Object.entries(manifest.dependencies)) {
+              const version = semver.minVersion(range).version;
+              console.log(`${name}: ${range} -> ${version}`);
+              manifest.dependencies[name] = version;
+          }
 
-            fs.writeFileSync("package.json", JSON.stringify(manifest, null, 4));
-          '
+          fs.writeFileSync("package.json", JSON.stringify(manifest, null, 4));
+          EOF
 
       - name: Install the minimum versions
         shell: bash
