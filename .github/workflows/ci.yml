@@ -306,6 +306,92 @@ jobs:
         run: |
           pnpm run deps:ci
 
+  npm-dist-changelog:
+    name: Compare `dist/` for each commit that git-cliff skips
+    runs-on: ubuntu-26.04
+    if: ${{ github.event_name == 'pull_request' && !startsWith(github.head_ref, 'release/') }}
+    needs:
+      - warm-up-cache
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          show-progress: false
+
+      - *install_pnpm
+
+      - *install_node
+
+      - name: Install git-cliff
+        uses: taiki-e/install-action@v2.91.3
+        with:
+          tool: git-cliff
+
+      - name: Compare `dist/` before and after each commit that git-cliff skips
+        shell: bash
+        run: |
+          range="origin/${GITHUB_BASE_REF}..HEAD"
+
+          git-cliff --offline --context "${range}" | jq --raw-output '.[].commits[].id' > "${RUNNER_TEMP}/kept.txt"
+          git rev-list --no-merges --reverse "${range}" > "${RUNNER_TEMP}/commits.txt"
+
+          mapfile -t skipped < <(grep --fixed-strings --line-regexp --invert-match --file "${RUNNER_TEMP}/kept.txt" "${RUNNER_TEMP}/commits.txt")
+
+          if [ "${#skipped[@]}" -eq 0 ]; then
+            echo "::notice::No commit that git-cliff skips"
+            exit 0
+          fi
+
+          build() {
+            local tree="${RUNNER_TEMP}/trees/$1"
+
+            if [ -d "${tree}" ]; then
+              return
+            fi
+
+            echo "::group::Build $1"
+            git worktree add --detach "${tree}" "$1"
+
+            # GITHUB_ACTIONS=false prevents the Codecov bundle upload in vite.config.ts
+            if ! { pnpm --dir "${tree}" install --frozen-lockfile && GITHUB_ACTIONS=false pnpm --dir "${tree}" run build; }; then
+              echo "::endgroup::"
+
+              local subject
+              subject=$(git log --max-count=1 --format=%s "$1")
+              echo "::error::${1:0:7} \"${subject}\" does not build, so the job cannot compare dist/. Squash the commit with the commit that fixes the build."
+              exit 1
+            fi
+
+            echo "::endgroup::"
+          }
+
+          failed=false
+
+          for commit in "${skipped[@]}"; do
+            parent=$(git rev-parse "${commit}~1")
+
+            build "${parent}"
+            build "${commit}"
+
+            if ! diff --recursive --brief "${RUNNER_TEMP}/trees/${parent}/dist" "${RUNNER_TEMP}/trees/${commit}/dist"; then
+              echo "::group::Diff of ${commit}"
+              diff --recursive --unified --exclude='*.map' "${RUNNER_TEMP}/trees/${parent}/dist" "${RUNNER_TEMP}/trees/${commit}/dist" || true
+              echo "::endgroup::"
+
+              subject=$(git log --max-count=1 --format=%s "${commit}")
+              echo "::error::${commit:0:7} \"${subject}\" changes dist/, but git-cliff skips the commit. Reword the commit with a type that git-cliff keeps, for example build(deps). If Renovate made the commit for a package that always changes dist/, also add the package to the build rule in renovate.json."
+              failed=true
+            fi
+          done
+
+          if [ "${failed}" = true ]; then
+            exit 1
+          fi
+
+          echo "::notice::${#skipped[@]} commit(s) that git-cliff skips do not change dist/"
+
   all-done:
     name: All done
     # this is the job that should be marked as required on GitHub. It's the only one that'll reliably trigger
@@ -318,6 +404,7 @@ jobs:
       - warm-up-cache
       - npm-build
       - npm-dependencies
+      - npm-dist-changelog
       - npm-lint
       - npm-test
       - npm-test-lowest-dependencies
