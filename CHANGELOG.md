@@ -1,4 +1,10 @@
 <!-- header goes here -->
+## [0.11.6](https://github.com/actions-rs-plus/core/compare/v0.11.5..v0.11.6) - 2026-12-19
+
+### ⚙️ Miscellaneous Tasks
+
+- Test the code with the lowest versions of the dependencies by [Kristof Mattei](https://github.com/kristof-mattei) ([`08670a3`](https://github.com/actions-rs-plus/core/commit/08670a3c3ca8eb2e99e1c8e8a8172aec73256a08))
+- Pass the lowest-version script to `node` through a heredoc by [Kristof Mattei](https://github.com/kristof-mattei) ([`aebd509`](https://github.com/actions-rs-plus/core/commit/aebd509967a167665f6f7215a95415fbc747bb10))
 ## [0.11.5](https://github.com/actions-rs-plus/core/compare/v0.11.4..v0.11.5) - 2026-12-17
 
 ### 🐛 Bug Fixes
