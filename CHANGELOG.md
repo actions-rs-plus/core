@@ -1,4 +1,16 @@
 <!-- header goes here -->
+## [0.11.6](https://github.com/actions-rs-plus/core/compare/v0.11.5..v0.11.6) - 2026-12-29
+
+### ⚙️ Miscellaneous Tasks
+
+- *(deps)* Update typescript (npm) to v7 by [renovate\[bot\]](https://github.com/renovate[bot]) ([`ae09bd4`](https://github.com/actions-rs-plus/core/commit/ae09bd41f3cecbbfba5dcfe070f6967178ec6ff8))
+- *(vscode)* Use the TypeScript 7 language service by [Kristof Mattei](https://github.com/kristof-mattei) ([`9d37b9e`](https://github.com/actions-rs-plus/core/commit/9d37b9e697d161b09e90b32b1df9057b86386a47))
+- Test the code with the lowest versions of the dependencies by [Kristof Mattei](https://github.com/kristof-mattei) ([`08670a3`](https://github.com/actions-rs-plus/core/commit/08670a3c3ca8eb2e99e1c8e8a8172aec73256a08))
+- Pass the lowest-version script to `node` through a heredoc by [Kristof Mattei](https://github.com/kristof-mattei) ([`aebd509`](https://github.com/actions-rs-plus/core/commit/aebd509967a167665f6f7215a95415fbc747bb10))
+- Format double quotes in toml by [Kristof Mattei](https://github.com/kristof-mattei) ([`372eaf9`](https://github.com/actions-rs-plus/core/commit/372eaf99c433b628d27032a97f120861a0600a6b))
+- Use the `build` commit type for updates of `rolldown`, `typescript`, `unplugin-dts` and `vite` by [Kristof Mattei](https://github.com/kristof-mattei) ([`39b9b4b`](https://github.com/actions-rs-plus/core/commit/39b9b4b2014dd4aaf4d609953afe54f1fdd4a683))
+- Fail the PR when a commit that git-cliff skips changes `dist/` by [Kristof Mattei](https://github.com/kristof-mattei) ([`c7ea9b7`](https://github.com/actions-rs-plus/core/commit/c7ea9b74304e26081858944c84e8dbcf1dd7572f))
+- Replace `unplugin-dts` with `tsc` by [Kristof Mattei](https://github.com/kristof-mattei) ([`1fad863`](https://github.com/actions-rs-plus/core/commit/1fad863a642786b852911ef4a1a1ae79f2a02b6b))
 ## [0.11.5](https://github.com/actions-rs-plus/core/compare/v0.11.4..v0.11.5) - 2026-12-17
 
 ### 🐛 Bug Fixes
@@ -693,10 +705,6 @@ from the package root instead.
 
 ### ⚙️ Miscellaneous Tasks
 
-- Autoconfigure node version by [Kristof Mattei](https://github.com/kristof-mattei) ([`eb4f8fa`](https://github.com/actions-rs-plus/core/commit/eb4f8fa651dba30a72b0f99461b0bde40680434f))
-
-### 💼 Other
-
 - *(deps)* Bump dorny/paths-filter from 2.11.0 to 2.11.1 by [dependabot\[bot\]](https://github.com/dependabot[bot]) ([`7abad04`](https://github.com/actions-rs-plus/core/commit/7abad04cd4d075e5d2a8e6d8962f4afdd7413214))
 - *(deps)* Bump actions/setup-node from 3.5.0 to 3.5.1 by [dependabot\[bot\]](https://github.com/dependabot[bot]) ([`7cca432`](https://github.com/actions-rs-plus/core/commit/7cca432656a7d0c84b8ed85a4b1c874f345b8142))
 - *(deps)* Bump dependabot/fetch-metadata from 1.3.4 to 1.3.5 by [dependabot\[bot\]](https://github.com/dependabot[bot]) ([`0a6776a`](https://github.com/actions-rs-plus/core/commit/0a6776a5ecb8a6d05bc75935451877fc682e00d7))
@@ -897,6 +905,7 @@ from the package root instead.
 - *(deps-dev)* Bump eslint from 8.42.0 to 8.43.0 by [dependabot\[bot\]](https://github.com/dependabot[bot]) ([`0f9e4f3`](https://github.com/actions-rs-plus/core/commit/0f9e4f35b66c0f9f8846eb0e95c494dc2868eb40))
 - *(deps-dev)* Bump @typescript-eslint/parser from 5.59.11 to 5.60.0 by [dependabot\[bot\]](https://github.com/dependabot[bot]) ([`5029158`](https://github.com/actions-rs-plus/core/commit/5029158e0775ff6e4db68b0862f9d93cb4d81493))
 - *(deps-dev)* Bump @octokit/rest from 19.0.11 to 19.0.13 by [dependabot\[bot\]](https://github.com/dependabot[bot]) ([`dace8ca`](https://github.com/actions-rs-plus/core/commit/dace8ca0fe5a92e5b04b1e7ec95288cfa63be172))
+- Autoconfigure node version by [Kristof Mattei](https://github.com/kristof-mattei) ([`eb4f8fa`](https://github.com/actions-rs-plus/core/commit/eb4f8fa651dba30a72b0f99461b0bde40680434f))
 ## [0.0.6] - 2019-10-17
 
 ### 💼 Other
