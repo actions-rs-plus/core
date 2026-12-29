@@ -325,7 +325,7 @@ jobs:
       - *install_node
 
       - name: Install git-cliff
-        uses: taiki-e/install-action@v2.91.3
+        uses: taiki-e/install-action@v2.91.12
         with:
           tool: git-cliff
 
