@@ -1,7 +1,6 @@
 import nodePath from "node:path";
 
 import { codecovVitePlugin } from "@codecov/vite-plugin";
-import dts from "unplugin-dts/vite";
 import type { UserConfig } from "vite";
 import { loadEnv } from "vite";
 import { checker } from "vite-plugin-checker";
@@ -38,11 +37,6 @@ const configFunction: ViteUserConfigFn = defineConfig(({ mode }) => {
         },
         plugins: [
             checker({ typescript: true }),
-            dts({
-                insertTypesEntry: true,
-                entryRoot: "./src",
-                tsconfigPath: "./tsconfig.build.json",
-            }),
             codecovVitePlugin({
                 enableBundleAnalysis: environment["GITHUB_ACTIONS"] === "true",
                 bundleName: "core",
