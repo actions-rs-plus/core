@@ -17,12 +17,7 @@
         },
         {
             "description": "These packages write the files in `dist/`, so an update changes the published package",
-            "matchPackageNames": [
-                "rolldown",
-                "typescript",
-                "unplugin-dts",
-                "vite"
-            ],
+            "matchPackageNames": ["rolldown", "typescript", "vite"],
             "semanticCommitType": "build"
         }
     ]
