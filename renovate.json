@@ -14,6 +14,16 @@
         {
             "matchPackageNames": ["tslib"],
             "rangeStrategy": "pin"
+        },
+        {
+            "description": "These packages write the files in `dist/`, so an update changes the published package",
+            "matchPackageNames": [
+                "rolldown",
+                "typescript",
+                "unplugin-dts",
+                "vite"
+            ],
+            "semanticCommitType": "build"
         }
     ]
 }
